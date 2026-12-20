@@ -30,3 +30,29 @@ test('no atribuir síntomas contradictorios', () => {
   const p = split('Consola. Gotea. No gotea. Queda volver.')
   assert.equal(project(p, { equipo: 1, incidencia: 2, pendiente: 4 }).state, 'revision')
 })
+
+test('se excluye el trabajo acabado de las tareas futuras y se reconoce un equipo compuesto', () => {
+  const plan = { equipo: 1, incidencia: 2, pendiente: 3 }
+  for (const action of [
+    'Se cambió correa',
+    'Ajusté las conexiones',
+    'Reparamos el drenaje',
+    'Se completó la prueba',
+    'Filtro lavado',
+  ]) {
+    assert.equal(project(split('Split. No enfría. ' + action), plan).state, 'revision', action)
+  }
+  assert.equal(
+    project(split('Aire acondicionado tipo split. No enfría. Queda probar.'), plan).state,
+    'borrador',
+  )
+  assert.equal(
+    project(split('Una evaporadora y una consola. No enfría. Queda probar.'), plan).state,
+    'revision',
+  )
+})
+
+test('un lavado pendiente no se trata como una tarea acabada', () => {
+  const p = split('Split. No enfría. Pendiente lavado de filtros.')
+  assert.equal(project(p, { equipo: 1, incidencia: 2, pendiente: 3 }).state, 'borrador')
+})

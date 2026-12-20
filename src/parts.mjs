@@ -25,7 +25,11 @@ export function split(note) {
 export function guard(parts) {
   const note = fold(parts.map((p) => p.text).join(' '))
   const devices =
-    note.match(/\b(split|consola|manejadora|condensadora|chiller|aire acondicionado)\b/g) || []
+    note
+      .replace(/aire acondicionado (?:tipo )?(?=mini ?split|split|consola|cassette)/g, '')
+      .match(
+        /\b(split|minisplit|consola|manejadora|condensadora|evaporadora|chiller|aire acondicionado|fan coil|cassette|aire de ventana)\b/g,
+      ) || []
   if (/\b(gotea|vibra|enciende|enfria)\b/.test(note)) {
     const phrases = parts.map((p) => fold(p.text))
     for (const verb of ['gotea', 'vibra', 'enciende', 'enfria'])
@@ -54,17 +58,22 @@ export function project(parts, plan) {
   if (ids.some((i) => !Number.isInteger(i) || i < 1 || i > parts.length) || new Set(ids).size !== 3)
     return review('evidencia')
   const fields = Object.fromEntries(keys.map((k) => [k, parts[plan[k] - 1]]))
-  const todo = fold(fields.pendiente.text)
+  if (finished(fields.pendiente.text)) return review('realizado')
+  return { state: 'borrador', fields }
+}
+export function finished(text) {
+  const todo = fold(text)
+  if (/^(?:filtro|serpentin|equipo|unidad|bandeja) (?:lavad[oa]|reparad[oa])\b/.test(todo)) return true
   if (
     /^(?:le |lo |la )?(?:ajuste|repare|sustitui|revise|limpie|cambie|instale|lave)\b/.test(todo) &&
-    /[éí]/.test(fields.pendiente.text.split(' ').slice(0, 2).join(' '))
+    /[éí]/.test(text.split(' ').slice(0, 2).join(' '))
   )
-    return review('realizado')
+    return true
   if (
-    /\b(ya|realizad[oa]|resuelt[oa]|terminad[oa]|completad[oa]|se (lavo|limpio|cambio|reparo|sustituyo|reviso|instalo|corrigio|ajusto)|no hay que|no hace falta|no es necesario|no se necesita)\b/.test(
+    /\b(ya|realizad[oa]|resuelt[oa]|terminad[oa]|completad[oa]|(reparamos|lavamos|limpiamos|ajustamos|cambiamos|instalamos|revisamos)|se (completo|lavo|limpio|cambio|reparo|sustituyo|reviso|instalo|corrigio|ajusto)|no hay que|no hace falta|no es necesario|no se necesita)\b/.test(
       todo,
     )
   )
-    return review('realizado')
-  return { state: 'borrador', fields }
+    return true
+  return false
 }
