@@ -12,7 +12,7 @@
 
 [Diseño aprobado](../specs/2026-12-20-orbit-parte-design.md) · [Anexo de pruebas y referencias](2026-12-20-orbit-parte-anexo.md) · [Perfiles de la suite](https://github.com/Deividc47/orbit-garantia/blob/main/docs/transicion-orbit.md)
 
-**Estado del 20 de diciembre de 2026.** Solo planificación. Todos los archivos, comandos y resultados descritos en las tareas son objetivos de la futura implementación. El repositorio contiene documentación. No hay aplicación, pesos instalados, mediciones ni publicación. El alcance aprobado corresponde al piloto 08 «Parte técnico local», idea 55 del informe de portafolio.
+**Ejecución local · 20 de diciembre de 2026.** Las once tareas del piloto 08 se ejecutaron en la rama `codex/piloto-orbit-parte`. El [acta](../../aceptacion.md) recoge la revisión medida, los cambios respecto al anexo y las verificaciones. Las casillas indican el objetivo comprobado, aunque las pruebas se hayan agrupado de otra forma. Se usó Metal y aislamiento nativo de macOS. Las dos casillas de la ruta alternativa de Linux se dejan abiertas. No se publicó el repositorio.
 
 ## Qué se quiere aprender
 
@@ -76,10 +76,10 @@ La reserva es un entregable de la **tarea 2**. Las notas definitivas no se inclu
 | P16–P20 | 5 | Trabajo ya realizado junto a una única tarea pendiente explícita |
 | P21–P25 | 5 | Ruido de contexto, cantidades, distintos separadores y puntuación |
 
-- [ ] Escribir `eval/notes.json` como un arreglo de objetos con `id` y `note`. Una sola unidad, síntoma inequívoco y tarea futura identificable en fragmentos distintos. Permitir contexto irrelevante y tareas realizadas. Evitar nombres, teléfonos, direcciones y matrículas reales.
-- [ ] Anotar `eval/key.json` como objeto por ID. Cada campo contiene posición inicial y texto completo. La clave se obtiene del original, sin usar `split`, reglas ni modelo. Comparar los intervalos con un segundo pase. Si hay desacuerdo semántico, rehacer la nota antes de congelar.
-- [ ] Revisar distribución, unicidad, que se puedan citar tres intervalos no solapados y que ningún caso duplique ejemplos de desarrollo. Reservar una sesión de evaluación al final. Durante desarrollo usar solo controles y frases nuevas ajenas a la reserva.
-- [ ] Versionar entradas, clave y manifiesto en el mismo commit. Si se inspeccionan los fallos para ajustar un método, etiquetar ese lote como conocido y crear otra reserva antes de reclamar resultados en casos inéditos.
+- [x] Escribir `eval/notes.json` como un arreglo de objetos con `id` y `note`. Una sola unidad, síntoma inequívoco y tarea futura identificable en fragmentos distintos. Permitir contexto irrelevante y tareas realizadas. Evitar nombres, teléfonos, direcciones y matrículas reales.
+- [x] Anotar `eval/key.json` como objeto por ID. Cada campo contiene posición inicial y texto completo. La clave se obtiene del original, sin usar `split`, reglas ni modelo. Comparar los intervalos con un segundo pase. Si hay desacuerdo semántico, rehacer la nota antes de congelar.
+- [x] Revisar distribución, unicidad, que se puedan citar tres intervalos no solapados y que ningún caso duplique ejemplos de desarrollo. Reservar una sesión de evaluación al final. Durante desarrollo usar solo controles y frases nuevas ajenas a la reserva.
+- [x] Versionar entradas, clave y manifiesto en el mismo commit. Si se inspeccionan los fallos para ajustar un método, etiquetar ese lote como conocido y crear otra reserva antes de reclamar resultados en casos inéditos.
 
 **Ejemplo de formato, excluido del lote.** Para «Split. Gotea. Falta volver.» las posiciones iniciales son 0, 7 y 14. El ID `D00` solo sirve para revisar el formato. El lector de reserva lo rechaza.
 
@@ -112,8 +112,8 @@ Cada fila indica la responsabilidad de los archivos que se crearán y la prueba 
 
 ## Secuencia de trabajo para la futura implementación
 
-- [ ] Verificar `git status --short` vacío en la raíz de `orbit-parte`. Usar `git switch -c codex/piloto-orbit-parte` desde la revisión del plan. Conservar trabajo preexistente y no cambiar `main` durante el desarrollo.
-- [ ] Comprobar que los únicos archivos de origen son diseño y planificación. La primera prueba automatizada nace en la tarea 1. Revisar los comandos de cada bloque antes de ejecutarlos.
+- [x] Verificar `git status --short` vacío en la raíz de `orbit-parte`. Usar `git switch -c codex/piloto-orbit-parte` desde la revisión del plan. Conservar trabajo preexistente y no cambiar `main` durante el desarrollo.
+- [x] Comprobar que los únicos archivos de origen son diseño y planificación. La primera prueba automatizada nace en la tarea 1. Revisar los comandos de cada bloque antes de ejecutarlos.
 
 Cada tarea enlaza sus pruebas y archivos exactos. Las estimaciones incluyen preparación, iteraciones en pasos de pocos minutos y revisión. Para cada comportamiento, escribir una aserción, observar el fallo, realizar la mínima corrección y volver a probar. Un error de importación confirma que falta el componente. Una vez disponible la interfaz, provocar también el fallo de comportamiento antes de completarlo. No contar errores de entorno como evidencia de diseño.
 
@@ -125,13 +125,13 @@ Aislar la demo en su repositorio. Adaptar `src/profile.mjs` de Orbit Orden. El m
 
 Crear carpetas con `mkdir -p src scripts public tests eval .github/workflows`. Comprobar `node -v`, `npm -v` y la disponibilidad del puerto 4324. La instalación de reglas y CI omite el motor opcional. En la tarea 5 se prepara por separado la instalación con inferencia.
 
-- [ ] Escribir `tests/profile.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/profile.test.mjs`. **Fallo esperado.** Falta el módulo de perfiles. Con el primer perfil cargado, confirmar que un valor inválido no puede habilitar la demo.
-- [ ] Fijar las versiones de ejecución, las dependencias y los comandos en `package.json`.
-- [ ] Excluir pesos, informes, configuraciones y datos privados mediante `.gitignore`.
-- [ ] Resolver y validar la activación v1 en `src/profile.mjs`.
-- [ ] Ejecutar `npm install --package-lock-only && npm ci --omit=optional && npm test`. **Resultado esperado.** Perfil válido, desconocidos rechazados, Este desactivado. Incluir el archivo de bloqueo generado.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/profile.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/profile.test.mjs`. **Fallo esperado.** Falta el módulo de perfiles. Con el primer perfil cargado, confirmar que un valor inválido no puede habilitar la demo.
+- [x] Fijar las versiones de ejecución, las dependencias y los comandos en `package.json`.
+- [x] Excluir pesos, informes, configuraciones y datos privados mediante `.gitignore`.
+- [x] Resolver y validar la activación v1 en `src/profile.mjs`.
+- [x] Ejecutar `npm install --package-lock-only && npm ci --omit=optional && npm test`. **Resultado esperado.** Perfil válido, desconocidos rechazados, Este desactivado. Incluir el archivo de bloqueo generado.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/profile.test.mjs package.json .gitignore src/profile.mjs package-lock.json
@@ -146,11 +146,11 @@ Separar desarrollo, demostración y evaluación. Elaborar notas sintéticas nuev
 
 Completar los dos archivos manuales según el protocolo de muestreo del plan. Mantener la clave fuera del servidor. Generar el manifiesto una sola vez con archivos UTF-8 y saltos LF. Su huella ayuda a detectar cambios accidentales. Si una anotación se demuestra errónea, versionar el cambio y repetir ambas vías. No corregir etiquetas después de ver fallos para superar el umbral.
 
-- [ ] Escribir `tests/reserve.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/reserve.test.mjs`. **Fallo esperado.** El lector no existe. Después de cargarlo, una muestra insuficiente debe fallar.
-- [ ] Validar huellas, identificadores y límites de las citas en `scripts/reserve.mjs`.
-- [ ] Ejecutar `shasum -a 256 eval/notes.json eval/key.json > eval/manifest.sha256 && node --test tests/reserve.test.mjs`. **Resultado esperado.** 25 IDs diferentes y todas las citas localizables. El ensayo de alteración debe rechazar un cambio aun cuando siga siendo JSON válido.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/reserve.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/reserve.test.mjs`. **Fallo esperado.** El lector no existe. Después de cargarlo, una muestra insuficiente debe fallar.
+- [x] Validar huellas, identificadores y límites de las citas en `scripts/reserve.mjs`.
+- [x] Ejecutar `shasum -a 256 eval/notes.json eval/key.json > eval/manifest.sha256 && node --test tests/reserve.test.mjs`. **Resultado esperado.** 25 IDs diferentes y todas las citas localizables. El ensayo de alteración debe rechazar un cambio aun cuando siga siendo JSON válido.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/reserve.test.mjs scripts/reserve.mjs eval/notes.json eval/key.json eval/manifest.sha256
@@ -165,11 +165,11 @@ Usar el mismo texto y los mismos intervalos para ambos métodos. Mantener el ín
 
 Contrato común de los ejemplos del anexo. El ID del fragmento comienza en 1. `start` es inclusivo y `end` exclusivo. Si dos hechos quedan en el mismo segmento, pedir separar frases en vez de recortar evidencia arbitrariamente. El detector de ambigüedad es conservador y se probará con expresiones compuestas como «split inverter» para evitar contar dos unidades por un adjetivo.
 
-- [ ] Escribir `tests/parts.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/parts.test.mjs`. **Fallo esperado.** Falta el segmentador. Verificar el fallo de elegir la primera coincidencia en una frase repetida.
-- [ ] Segmentar sin perder posiciones y validar propuestas en `src/parts.mjs`.
-- [ ] Ejecutar `node --test tests/parts.test.mjs && npm test`. **Resultado esperado.** Se conservan los números y la segunda ocurrencia seleccionada. Las referencias fuera de rango no producen campos inventados.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/parts.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/parts.test.mjs`. **Fallo esperado.** Falta el segmentador. Verificar el fallo de elegir la primera coincidencia en una frase repetida.
+- [x] Segmentar sin perder posiciones y validar propuestas en `src/parts.mjs`.
+- [x] Ejecutar `node --test tests/parts.test.mjs && npm test`. **Resultado esperado.** Se conservan los números y la segunda ocurrencia seleccionada. Las referencias fuera de rango no producen campos inventados.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/parts.test.mjs src/parts.mjs
@@ -184,13 +184,13 @@ Definir una referencia comprensible para un técnico. Las tres clases usan seña
 
 Los controles no son muestras independientes de rendimiento. Mantener estos ejemplos visibles para desarrollo. Verificar además con el modelo que ninguna de estas diez notas se entregue completa. No contar una avería como revisión correcta.
 
-- [ ] Escribir `tests/rules.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/rules.test.mjs`. **Fallo esperado.** Falta el extractor. Confirmar que asignar una tarea realizada como pendiente hace fallar la prueba.
-- [ ] Definir las señales de la plantilla en `src/rules.mjs`.
-- [ ] Unificar los resultados de ambos métodos en `src/extract.mjs`.
-- [ ] Separar los diez casos difíciles en `eval/doubts.mjs`.
-- [ ] Ejecutar `node --test tests/rules.test.mjs && npm test`. **Resultado esperado.** Se obtienen tres campos con el equipo compuesto. Las diez notas de control producen revisión. Los errores de entrada se rechazan aparte.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/rules.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/rules.test.mjs`. **Fallo esperado.** Falta el extractor. Confirmar que asignar una tarea realizada como pendiente hace fallar la prueba.
+- [x] Definir las señales de la plantilla en `src/rules.mjs`.
+- [x] Unificar los resultados de ambos métodos en `src/extract.mjs`.
+- [x] Separar los diez casos difíciles en `eval/doubts.mjs`.
+- [x] Ejecutar `node --test tests/rules.test.mjs && npm test`. **Resultado esperado.** Se obtienen tres campos con el equipo compuesto. Las diez notas de control producen revisión. Los errores de entrada se rechazan aparte.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/rules.test.mjs src/rules.mjs src/extract.mjs eval/doubts.mjs
@@ -205,12 +205,12 @@ Fijar el archivo GGUF y el motor nativo. La descarga será una acción separada 
 
 Para la ejecución futura, revisar la licencia y el espacio disponible antes de descargar. Confirmar la versión del paquete nativo y que existe un binario para el equipo. Si la instalación opcional es omitida por npm, `npm ls node-llama-cpp` debe impedir declarar éxito. El primer calentamiento lo completa la tarea 6. La prueba unitaria no descarga pesos.
 
-- [ ] Escribir `tests/weights.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/weights.test.mjs`. **Fallo esperado.** Falta la comprobación de integridad. Una comprobación que solo compare tamaños no debe pasar.
-- [ ] Fijar el archivo y comprobar su integridad en `src/weights.mjs`.
-- [ ] Implementar la preparación explícita y atómica en `scripts/model.mjs`.
-- [ ] Ejecutar `node --test tests/weights.test.mjs && npm ci --include=optional && npm ls node-llama-cpp && npm run model && npm run model`. **Resultado esperado.** La primera preparación obtiene y verifica el archivo. La segunda lo valida desde disco sin descargar. Ningún GGUF ni archivo parcial queda versionado.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/weights.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/weights.test.mjs`. **Fallo esperado.** Falta la comprobación de integridad. Una comprobación que solo compare tamaños no debe pasar.
+- [x] Fijar el archivo y comprobar su integridad en `src/weights.mjs`.
+- [x] Implementar la preparación explícita y atómica en `scripts/model.mjs`.
+- [x] Ejecutar `node --test tests/weights.test.mjs && npm ci --include=optional && npm ls node-llama-cpp && npm run model && npm run model`. **Resultado esperado.** La primera preparación obtiene y verifica el archivo. La segunda lo valida desde disco sin descargar. Ningún GGUF ni archivo parcial queda versionado.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/weights.test.mjs src/weights.mjs scripts/model.mjs
@@ -225,15 +225,15 @@ Cargar una vez los pesos en un hijo que solo habla por tuberías. Probar el cont
 
 Referencia conservadora con CPU explícita para poder repetir en Linux. Registrar el backend usado y no mezclar resultados con Metal. Comprobar que la versión instalada no genera mensajes de diagnóstico propios, por ejemplo al cargar el binario. Si los produce, configurar el nivel de registro del motor y repetir, sin ignorar texto del usuario. Añadir un control negativo que detenga el hijo durante una petición y medir recuperación con un proceso nuevo. No redirigir la nota a un servicio HTTP.
 
-- [ ] Escribir `tests/engine.test.mjs` según el anexo.
-- [ ] Escribir `tests/fake.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/engine.test.mjs`. **Fallo esperado.** Faltan motor y cliente. Verificar que una respuesta truncada idéntica a una válida no se acepte.
-- [ ] Cargar pesos locales y limitar cada generación en `src/engine.mjs`.
-- [ ] Recibir fragmentos por tubería y devolver índices y memoria en `scripts/worker.mjs`.
-- [ ] Controlar el tiempo máximo, la ocupación y el cierre del proceso en `src/child.mjs`.
-- [ ] Preparar el ensayo con el motor real en `scripts/smoke.mjs`.
-- [ ] Ejecutar `node --test tests/engine.test.mjs && node scripts/smoke.mjs`. **Resultado esperado.** El doble termina por tiempo y el motor real procesa el ejemplo sin descargar. Salida 1 si pide revisión y 2 si no infiere. Ninguna corrida simulada acredita al modelo.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/engine.test.mjs` según el anexo.
+- [x] Escribir `tests/fake.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/engine.test.mjs`. **Fallo esperado.** Faltan motor y cliente. Verificar que una respuesta truncada idéntica a una válida no se acepte.
+- [x] Cargar pesos locales y limitar cada generación en `src/engine.mjs`.
+- [x] Recibir fragmentos por tubería y devolver índices y memoria en `scripts/worker.mjs`.
+- [x] Controlar el tiempo máximo, la ocupación y el cierre del proceso en `src/child.mjs`.
+- [x] Preparar el ensayo con el motor real en `scripts/smoke.mjs`.
+- [x] Ejecutar `node --test tests/engine.test.mjs && node scripts/smoke.mjs`. **Resultado esperado.** El doble termina por tiempo y el motor real procesa el ejemplo sin descargar. Salida 1 si pide revisión y 2 si no infiere. Ninguna corrida simulada acredita al modelo.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/engine.test.mjs tests/fake.mjs src/engine.mjs scripts/worker.mjs src/child.mjs scripts/smoke.mjs
@@ -248,12 +248,12 @@ Adaptar los límites de origen de Garantía. Servir recursos propios, responder 
 
 Probar el servicio desde otra pestaña después de reiniciar con otra empresa. El navegador conserva la instancia original hasta recargar. Durante el arranque o tras una avería se informa de la disponibilidad. No ocultar una avería bajo un resultado de reglas.
 
-- [ ] Escribir `tests/server.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/server.test.mjs`. **Fallo esperado.** Falta la API. Un servidor sin comprobación de instancia aceptaría la pestaña anterior.
-- [ ] Validar perfil, instancia, rutas y entrada en `src/http.mjs`.
-- [ ] Escuchar solo en el bucle local y cerrar recursos en `server.mjs`.
-- [ ] Ejecutar `node --test tests/server.test.mjs && npm test`. **Resultado esperado.** Norte y Sur funcionan sin pesos. Este no invoca al cargador. El servidor devuelve 403, 409, 400 o 413 en los casos descritos.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/server.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/server.test.mjs`. **Fallo esperado.** Falta la API. Un servidor sin comprobación de instancia aceptaría la pestaña anterior.
+- [x] Validar perfil, instancia, rutas y entrada en `src/http.mjs`.
+- [x] Escuchar solo en el bucle local y cerrar recursos en `server.mjs`.
+- [x] Ejecutar `node --test tests/server.test.mjs && npm test`. **Resultado esperado.** Norte y Sur funcionan sin pesos. Este no invoca al cargador. El servidor devuelve 403, 409, 400 o 413 en los casos descritos.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/server.test.mjs src/http.mjs server.mjs
@@ -268,13 +268,13 @@ Una vista con nota, estado del modelo y dos resultados separados. La cita debe s
 
 En el ensayo real ejecutar `npm start` y visitar `http://127.0.0.1:4324`. Usar `node server.mjs sur` y `node server.mjs este` solo después de detener el proceso anterior. Antes del cierre repetir a mano la demostración del diseño con el modelo real. Los recorridos simulados de Playwright nunca se puntúan como calidad de IA.
 
-- [ ] Escribir `tests/browser.mjs` según el anexo.
-- [ ] Ejecutar `npx playwright install chromium && npm run test:ui`. **Fallo esperado.** Sin interfaz, no se encuentra el botón de ejemplo. La falta de Chromium es un problema de entorno.
-- [ ] Definir la revisión y los tres controles de la nota en `public/index.html`.
-- [ ] Resolver la lectura en escritorio y pantalla estrecha en `public/style.css`.
-- [ ] Vincular citas y descartar respuestas antiguas en `public/app.mjs`.
-- [ ] Ejecutar `npm run test:ui && npm test`. **Resultado esperado.** Cuatro recorridos con el doble de prueba. El resaltado corresponde al fragmento, la edición no revive respuestas y la página no solicita recursos externos.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/browser.mjs` según el anexo.
+- [x] Ejecutar `npx playwright install chromium && npm run test:ui`. **Fallo esperado.** Sin interfaz, no se encuentra el botón de ejemplo. La falta de Chromium es un problema de entorno.
+- [x] Definir la revisión y los tres controles de la nota en `public/index.html`.
+- [x] Resolver la lectura en escritorio y pantalla estrecha en `public/style.css`.
+- [x] Vincular citas y descartar respuestas antiguas en `public/app.mjs`.
+- [x] Ejecutar `npm run test:ui && npm test`. **Resultado esperado.** Cuatro recorridos con el doble de prueba. El resaltado corresponde al fragmento, la edición no revive respuestas y la página no solicita recursos externos.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/browser.mjs public/index.html public/style.css public/app.mjs
@@ -289,12 +289,12 @@ Puntuar por ID contra las tres citas anotadas, nunca por mera coincidencia entre
 
 En un equipo preparado, ejecutar además `npm run bench`. El código 0 de este comando solo cubre calidad y tiempos. El cierre integral necesita la tarea 10. Conservar los resultados de reglas y modelo lado a lado y anotar fallos por ID. No reintentar solo los casos lentos. Si un rechazo previo evita invocar al modelo en alguna de las 25 notas, registrar ese falso bloqueo y no acreditar 50 inferencias. El informe detalla las omisiones por vuelta e ID en `skipped`. Como prueba adicional, sustituir en una copia desechable la llamada al modelo de un solo ID por `revision` y verificar que la evaluación queda incompleta, sin volver a ejecutar ese caso para rellenar el cupo.
 
-- [ ] Escribir `tests/grade.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/grade.test.mjs`. **Fallo esperado.** Falta la función de puntuación. Verificar que 21 aciertos en cualquier vuelta o tres tiempos por encima de ocho segundos impiden aprobar.
-- [ ] Puntuar citas, tiempos y diferencias por ID en `scripts/grade.mjs`.
-- [ ] Ejecutar las dos vueltas y escribir únicamente las métricas en `scripts/check.mjs`.
-- [ ] Ejecutar `node --test tests/grade.test.mjs && npm test && npm run check`. **Resultado esperado.** La referencia de reglas genera `runs/base.json` con sus métricas reales. No está obligada a cumplir la meta del modelo. El ensayo sintético prueba la frontera de 22 y el p95.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/grade.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/grade.test.mjs`. **Fallo esperado.** Falta la función de puntuación. Verificar que 21 aciertos en cualquier vuelta o tres tiempos por encima de ocho segundos impiden aprobar.
+- [x] Puntuar citas, tiempos y diferencias por ID en `scripts/grade.mjs`.
+- [x] Ejecutar las dos vueltas y escribir únicamente las métricas en `scripts/check.mjs`.
+- [x] Ejecutar `node --test tests/grade.test.mjs && npm test && npm run check`. **Resultado esperado.** La referencia de reglas genera `runs/base.json` con sus métricas reales. No está obligada a cumplir la meta del modelo. El ensayo sintético prueba la frontera de 22 y el p95.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/grade.test.mjs scripts/grade.mjs scripts/check.mjs
@@ -309,12 +309,12 @@ Medir la memoria residente máxima del hijo nativo y del proceso conductor por s
 
 En Linux ya preparado, respaldar primero la medición sin traza. Después ejecutar `npm run verify:offline`. La prueba solo acepta salida 0, sonda afirmativa, ningún intento IP, 50 inferencias y prueba del navegador superada. Si faltan utilidades, permisos de espacio de nombres o el modelo, salida 2. No elevar privilegios, desactivar protecciones del equipo ni interpretar una traza vacía como evidencia. Conservar resúmenes, nunca las trazas crudas. Antes de ejecutar, copiar la medición ordinaria a `runs/real-sin-traza.json` para no sobreescribirla. Comparar revisiones y huellas y documentar el coste de instrumentación.
 
-- [ ] Escribir `tests/offline.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/offline.test.mjs`. **Fallo esperado.** Falta el clasificador de trazas. Una traza vacía o una sonda que no detecte el intento de control nunca debe puntuar como éxito.
-- [ ] Clasificar intentos IP y evidencia ausente en `scripts/trace.mjs`.
-- [ ] Aislar el proceso y lanzar el control positivo en `scripts/offline.sh`.
-- [ ] Ejecutar `node --test tests/offline.test.mjs && npm test && bash -n scripts/offline.sh`. **Resultado esperado.** El clasificador reconoce fallos completos e incompletos y el guion tiene sintaxis válida. El paso siguiente es obligatorio para acreditar red real.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/offline.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/offline.test.mjs`. **Fallo esperado.** Falta el clasificador de trazas. Una traza vacía o una sonda que no detecte el intento de control nunca debe puntuar como éxito.
+- [x] Clasificar intentos IP y evidencia ausente en `scripts/trace.mjs`.
+- [x] Aislar el proceso y lanzar el control positivo en `scripts/offline.sh`.
+- [x] Ejecutar `node --test tests/offline.test.mjs && npm test && bash -n scripts/offline.sh`. **Resultado esperado.** El clasificador reconoce fallos completos e incompletos y el guion tiene sintaxis válida. El paso siguiente es obligatorio para acreditar red real.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/offline.test.mjs scripts/trace.mjs scripts/offline.sh
@@ -329,13 +329,13 @@ Hacer reproducible la demo y separar lo probado en CI del rendimiento que solo p
 
 Usar `npm test && npm run check && npm run test:ui` en el árbol con el motor. Después del commit de esta tarea repetir la secuencia de instalación mínima en un clon limpio, como indica el cierre, para no retirar el motor del equipo medido. En el repositorio principal conservar la instalación completa y repetir el cierre del plan. Verificar enlaces, procedencia, licencias, ausencia de credenciales y estado Git. No crear remoto ni desplegar.
 
-- [ ] Escribir `tests/release.test.mjs` según el anexo.
-- [ ] Ejecutar `node --test tests/release.test.mjs`. **Fallo esperado.** Faltan guías y flujo de CI.
-- [ ] Automatizar las pruebas sin pesos en `.github/workflows/check.yml`.
-- [ ] Documentar instalación, límites y decisiones en `README.md`.
-- [ ] Ofrecer el mismo recorrido en inglés en `README.en.md`.
-- [ ] Ejecutar `npm test && npm run check && npm run test:ui`. **Resultado esperado.** Pruebas, referencia y cuatro recorridos correctos. Comprobar la variante sin pesos en el cierre.
-- [ ] Revisar el cambio y guardarlo en un commit local.
+- [x] Escribir `tests/release.test.mjs` según el anexo.
+- [x] Ejecutar `node --test tests/release.test.mjs`. **Fallo esperado.** Faltan guías y flujo de CI.
+- [x] Automatizar las pruebas sin pesos en `.github/workflows/check.yml`.
+- [x] Documentar instalación, límites y decisiones en `README.md`.
+- [x] Ofrecer el mismo recorrido en inglés en `README.en.md`.
+- [x] Ejecutar `npm test && npm run check && npm run test:ui`. **Resultado esperado.** Pruebas, referencia y cuatro recorridos correctos. Comprobar la variante sin pesos en el cierre.
+- [x] Revisar el cambio y guardarlo en un commit local.
 
 ```sh
 git add tests/release.test.mjs .github/workflows/check.yml README.md README.en.md
@@ -346,8 +346,8 @@ git diff --cached --check && git commit -m "docs: prepara reproducción bilingü
 
 ### A. Probar que un error bloquea la entrega
 
-- [ ] Desde una revisión limpia de la futura implementación, ejecutar el siguiente ensayo en un clon desechable. La primera alteración cambia una cita en el proyector común. Deben fallar las aserciones de procedencia aun si los dos métodos producen la misma cadena. La segunda altera la integridad de la muestra, sin tocar la clave. Se espera salida 2 y ausencia del informe anterior.
-- [ ] Revisar que las pruebas vuelvan a verde al restaurar solo esos archivos dentro del clon. Documentar el resultado y retirar únicamente la copia temporal creada para este ensayo.
+- [x] Desde una revisión limpia de la futura implementación, ejecutar el siguiente ensayo en un clon desechable. La primera alteración cambia una cita en el proyector común. Deben fallar las aserciones de procedencia aun si los dos métodos producen la misma cadena. La segunda altera la integridad de la muestra, sin tocar la clave. Se espera salida 2 y ausencia del informe anterior.
+- [x] Revisar que las pruebas vuelvan a verde al restaurar solo esos archivos dentro del clon. Documentar el resultado y retirar únicamente la copia temporal creada para este ensayo.
 
 ```sh
 set -e
@@ -387,22 +387,22 @@ JS
 
 ### B. Ejecutar el modelo y medir
 
-- [ ] En la instalación completa, verificar `git status --short` limpio, `git rev-parse HEAD`, `node -v`, `npm ls --depth=0` y `shasum -a 256 -c eval/manifest.sha256`. Identificar equipo, RAM física, sistema operativo, versión del binario y backend real. La máquina vista en planificación es un Apple M1 Max con 64 GiB. Es un dato de contexto y no una medición del piloto.
-- [ ] Preparar `npm ci --include=optional`, `npm run model` y `npx playwright install chromium` con conexión. Apagar el proceso anterior. Con los archivos ya presentes, probar `node scripts/smoke.mjs` y verificar que hay motor real. En un ensayo separado sin pesos, verificar reglas disponibles y modelo marcado como ausente. No borrar una caché válida para simularlo.
-- [ ] En una instalación nueva sin otra carga relevante, ejecutar `npm run bench` y conservar `runs/real.json` junto a los datos de entorno. Las dos vueltas recorren los mismos 25 IDs una vez cada una. No puntuar el calentamiento ni los casos de duda en ese denominador. Exigir 50 inferencias efectivas y 50 evaluaciones de reglas, sin respuestas memorizadas ni historial reutilizado.
-- [ ] Registrar el arranque desde el lanzamiento del hijo hasta estar listo, el primer resultado de calentamiento y la suma de ambos. El «frío» aquí significa proceso nuevo con pesos instalados. No implica vaciado de la caché del sistema operativo. Mantener estas tres medidas fuera del p95.
-- [ ] Guardar p50 y p95 en milisegundos por método. Usar las posiciones 25 y 48 contando desde 1 de las 50 muestras ordenadas. Un tiempo agotado no se elimina. Invalida la medición completa. Reportar la memoria residente máxima del conductor y del hijo en KiB por separado, sin sumarlos como si los picos fueran simultáneos. No inferir memoria GPU ni rendimiento en teléfonos.
-- [ ] Sin conexión externa, repetir el guion con la interfaz en escritorio y comprobar manualmente el diseño estrecho. Probar nota con dos equipos, cambio de perfil con pestaña anterior, edición durante la carga, detención del hijo y recuperación tras reiniciar. Revisar que no se conserven entradas en historial propio ni en almacenamiento web.
-- [ ] Con un marcador ficticio específico en una nota de desarrollo, inspeccionar stdout, stderr, archivos de `runs/` y almacenamiento de la página. La propia nota y sus citas pueden mostrarse en la sesión activa. Nada de eso debe persistir en los informes. Si aparece el marcador, detener la aceptación y documentar el canal sin copiar la nota.
+- [x] En la instalación completa, verificar `git status --short` limpio, `git rev-parse HEAD`, `node -v`, `npm ls --depth=0` y `shasum -a 256 -c eval/manifest.sha256`. Identificar equipo, RAM física, sistema operativo, versión del binario y backend real. La máquina vista en planificación es un Apple M1 Max con 64 GiB. Es un dato de contexto y no una medición del piloto.
+- [x] Preparar `npm ci --include=optional`, `npm run model` y `npx playwright install chromium` con conexión. Apagar el proceso anterior. Con los archivos ya presentes, probar `node scripts/smoke.mjs` y verificar que hay motor real. En un ensayo separado sin pesos, verificar reglas disponibles y modelo marcado como ausente. No borrar una caché válida para simularlo.
+- [x] En una instalación nueva sin otra carga relevante, ejecutar `npm run bench` y conservar `runs/real.json` junto a los datos de entorno. Las dos vueltas recorren los mismos 25 IDs una vez cada una. No puntuar el calentamiento ni los casos de duda en ese denominador. Exigir 50 inferencias efectivas y 50 evaluaciones de reglas, sin respuestas memorizadas ni historial reutilizado.
+- [x] Registrar el arranque desde el lanzamiento del hijo hasta estar listo, el primer resultado de calentamiento y la suma de ambos. El «frío» aquí significa proceso nuevo con pesos instalados. No implica vaciado de la caché del sistema operativo. Mantener estas tres medidas fuera del p95.
+- [x] Guardar p50 y p95 en milisegundos por método. Usar las posiciones 25 y 48 contando desde 1 de las 50 muestras ordenadas. Un tiempo agotado no se elimina. Invalida la medición completa. Reportar la memoria residente máxima del conductor y del hijo en KiB por separado, sin sumarlos como si los picos fueran simultáneos. No inferir memoria GPU ni rendimiento en teléfonos.
+- [x] Sin conexión externa, repetir el guion con la interfaz en escritorio y comprobar manualmente el diseño estrecho. Probar nota con dos equipos, cambio de perfil con pestaña anterior, edición durante la carga, detención del hijo y recuperación tras reiniciar. Revisar que no se conserven entradas en historial propio ni en almacenamiento web.
+- [x] Con un marcador ficticio específico en una nota de desarrollo, inspeccionar stdout, stderr, archivos de `runs/` y almacenamiento de la página. La propia nota y sus citas pueden mostrarse en la sesión activa. Nada de eso debe persistir en los informes. Si aparece el marcador, detener la aceptación y documentar el canal sin copiar la nota.
 
 ### C. Demostrar el aislamiento
 
 La UI usa el bucle local para comunicarse con el servidor. Las tuberías del hijo no requieren un puerto ni una llamada a otro servicio. Separar ambas mediciones.
 
-- [ ] En Linux compatible, con binarios, pesos y Chromium ya preparados en ese mismo sistema, ejecutar primero la medición ordinaria. Guardarla con `cp runs/real.json runs/real-sin-traza.json`. Ejecutar `npm run verify:offline`. El guion lanza una sonda independiente hacia el propio bucle local dentro de una red aislada. Debe observarse el intento, sin que haga falta un servidor de destino.
-- [ ] Confirmar que la ejecución posterior cubre al proceso nativo y sus descendientes, desde carga hasta cierre, sin intentos de conexión o envío IP. Inspeccionar `runs/offline.json`, salida del guion, versión de sistema y huellas. No aceptar un archivo de una sesión anterior. La prueba del navegador usa un doble para examinar recursos web. Repetir el recorrido con pesos reales, red externa desconectada y panel de red abierto. Registrar los destinos permitidos de bucle local sin guardar el cuerpo de ninguna nota.
-- [ ] Para el Mac u otro equipo sin este instrumental, registrar por separado la prueba funcional desconectada y la falta de acreditación de conexiones del motor. La aceptación estricta de ese equipo requiere observación equivalente con control positivo y cobertura de procesos nativos. No sustituirla por ausencia de errores, mediciones en otra máquina o una interceptación de JavaScript. Una traza fallida, incompleta o no disponible deja el requisito pendiente.
-- [ ] No combinar métricas entre máquinas. La comparación que avale un equipo debe tener la misma revisión del proyecto, sellos de datos y pesos, backend y equipo para reglas, modelo y evidencia de red. Publicar por separado los tiempos ordinarios y los de la traza.
+- [ ] **Alternativa Linux.** En Linux compatible, con binarios, pesos y Chromium ya preparados en ese mismo sistema, ejecutar primero la medición ordinaria. Guardarla con `cp runs/real.json runs/real-sin-traza.json`. Ejecutar `npm run verify:offline`. El guion lanza una sonda independiente hacia el propio bucle local dentro de una red aislada. Debe observarse el intento, sin que haga falta un servidor de destino.
+- [ ] **Alternativa Linux.** Confirmar que la ejecución posterior cubre al proceso nativo y sus descendientes, desde carga hasta cierre, sin intentos de conexión o envío IP. Inspeccionar `runs/offline.json`, salida del guion, versión de sistema y huellas. No aceptar un archivo de una sesión anterior. La prueba del navegador usa un doble para examinar recursos web. Repetir el recorrido con pesos reales, red externa desconectada y panel de red abierto. Registrar los destinos permitidos de bucle local sin guardar el cuerpo de ninguna nota.
+- [x] Para el Mac u otro equipo sin este instrumental, registrar por separado la prueba funcional desconectada y la falta de acreditación de conexiones del motor. La aceptación estricta de ese equipo requiere observación equivalente con control positivo y cobertura de procesos nativos. No sustituirla por ausencia de errores, mediciones en otra máquina o una interceptación de JavaScript. Una traza fallida, incompleta o no disponible deja el requisito pendiente.
+- [x] No combinar métricas entre máquinas. La comparación que avale un equipo debe tener la misma revisión del proyecto, sellos de datos y pesos, backend y equipo para reglas, modelo y evidencia de red. Publicar por separado los tiempos ordinarios y los de la traza.
 
 ### D. Puertas de aceptación
 
@@ -419,11 +419,11 @@ El resultado por comando tiene un ámbito concreto. `npm run check` valida los c
 
 ### E. Evidencia, revisión y cierre local
 
-- [ ] Redactar `docs/aceptacion.md` solo al contar con datos observados. Incluir fecha, revisión, equipo, RAM, sistema, versiones, modelo, licencia y huellas. Identificar qué fue real, qué se simuló y qué sigue pendiente. Anotar para cada vuelta aciertos, fallos por ID, falsos bloqueos, casos en que solo gana un método, cambios de respuesta y resultados de controles difíciles.
-- [ ] Incluir tiempos, consumo, cobertura de red y decisión por equipo. El coste de API externa de una corrida totalmente local será USD 0. Dividir el coste por aciertos solo cuando haya alguno. Indicar «sin calcular» si son cero. Excluir electricidad, equipo, trabajo humano y coste de instalación inicial.
-- [ ] Si la IA supera los criterios, proponer un ensayo de campo con dos empresas que hayan pedido procesamiento local y presten equipos. Alternar el orden de uso de formulario e IA, medir tiempo hasta un parte correcto con correcciones y registrar desacuerdos del técnico. No extrapolar demanda desde 25 notas sintéticas.
-- [ ] Revisar `git status --short --ignored`, `git ls-files`, `git diff --check` y las licencias. Mantener los pesos, carpetas temporales, trazas, notas privadas y datos de empresas fuera de Git. Confirmar que no se modificaron instalaciones vecinas. Antes de una eventual publicación, preparar un recorrido local de 90 segundos con datos ficticios y revisar la captura.
-- [ ] Guardar el acta mediante `git add docs/aceptacion.md && git diff --cached --check && git commit -m "docs: registra evidencia local de Orbit Parte"`. Repetir `npm test`, `npm run test:ui` y `npm run check`. Si se modifica el motor, los controles o las fuentes, volver a medir la revisión correspondiente. No publicar ni afirmar protección remota de ramas en esta fase.
+- [x] Redactar `docs/aceptacion.md` solo al contar con datos observados. Incluir fecha, revisión, equipo, RAM, sistema, versiones, modelo, licencia y huellas. Identificar qué fue real, qué se simuló y qué sigue pendiente. Anotar para cada vuelta aciertos, fallos por ID, falsos bloqueos, casos en que solo gana un método, cambios de respuesta y resultados de controles difíciles.
+- [x] Incluir tiempos, consumo, cobertura de red y decisión por equipo. El coste de API externa de una corrida totalmente local será USD 0. Dividir el coste por aciertos solo cuando haya alguno. Indicar «sin calcular» si son cero. Excluir electricidad, equipo, trabajo humano y coste de instalación inicial.
+- [x] Si la IA supera los criterios, proponer un ensayo de campo con dos empresas que hayan pedido procesamiento local y presten equipos. Alternar el orden de uso de formulario e IA, medir tiempo hasta un parte correcto con correcciones y registrar desacuerdos del técnico. No extrapolar demanda desde 25 notas sintéticas.
+- [x] Revisar `git status --short --ignored`, `git ls-files`, `git diff --check` y las licencias. Mantener los pesos, carpetas temporales, trazas, notas privadas y datos de empresas fuera de Git. Confirmar que no se modificaron instalaciones vecinas. Antes de una eventual publicación, preparar un recorrido local de 90 segundos con datos ficticios y revisar la captura.
+- [x] Guardar el acta mediante `git add docs/aceptacion.md && git diff --cached --check && git commit -m "docs: registra evidencia local de Orbit Parte"`. Repetir `npm test`, `npm run test:ui` y `npm run check`. Si se modifica el motor, los controles o las fuentes, volver a medir la revisión correspondiente. No publicar ni afirmar protección remota de ramas en esta fase.
 
 ## Referencias técnicas de preparación
 
