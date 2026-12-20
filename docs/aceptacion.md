@@ -65,7 +65,7 @@ Se comprobaron seis selecciones literales en 1360 y 390 px. También se probaron
 
 - Pasaron 25 pruebas de Node, el control de referencia y cuatro recorridos de Chromium con doble en Norte y Sur. El perfil Este responde 404. Las pruebas de interfaz cubren edición en vuelo, limpieza, discrepancias, límites y reinicios.
 - En un clon temporal de `64cb211` con `npm ci --omit=optional`, las reglas produjeron un borrador y el modelo indicó indisponibilidad. Una cita inventada provocó salida 1. Un byte adicional en la muestra provocó salida 2 y retiró el informe anterior. Al restaurar los archivos volvieron a pasar las pruebas y el control. Se retiró la copia.
-- La [automatización](../.github/workflows/check.yml) está preparada para CI sin pesos. No se publicó, ejecutó en GitHub ni configuró protección remota.
+- En esta fase local se verificaron los comandos de la [automatización sin pesos](../.github/workflows/check.yml). La publicación y la protección de rama corresponden a una fase posterior.
 
 ## Decisión para el siguiente piloto
 

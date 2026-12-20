@@ -20,6 +20,7 @@ test('guías bilingües y CI sin pesos', () => {
   const ci = read('.github/workflows/check.yml', 'utf8')
   for (const cmd of [
     'pull_request:',
+    'name: Orbit Parte / Evidencia y revisión',
     'npm ci --omit=optional',
     'npm test',
     'npm run check',

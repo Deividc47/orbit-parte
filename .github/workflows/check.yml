@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   base:
-    name: Orbit Parte / Contrato y reglas
+    name: Orbit Parte / Evidencia y revisión
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -19,8 +19,13 @@ jobs:
         with:
           node-version: 22.23.4
           package-manager-cache: false
-      - run: npm ci --omit=optional
-      - run: npm test
-      - run: npm run check
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:ui
+      - name: Instalar sin pesos ni motor nativo
+        run: npm ci --omit=optional
+      - name: Verificar citas, tareas realizadas y aislamiento por empresa
+        run: npm test
+      - name: Evaluar reglas y diez casos de revisión obligatoria
+        run: npm run check
+      - name: Preparar Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Probar la interfaz en escritorio y móvil con un doble
+        run: npm run test:ui
