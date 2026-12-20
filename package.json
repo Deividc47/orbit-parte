@@ -13,7 +13,8 @@
     "test:ui": "node tests/browser.mjs",
     "check": "node scripts/check.mjs base",
     "bench": "node scripts/check.mjs real",
-    "verify:offline": "bash scripts/offline.sh"
+    "verify:offline": "bash scripts/offline.sh",
+    "test:live": "node tests/live.mjs"
   },
   "optionalDependencies": {
     "node-llama-cpp": "3.22.4"
