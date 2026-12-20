@@ -38,7 +38,12 @@ async function journey(origin, company, width) {
   await page.locator('#status').filter({ hasText: /listo/i }).waitFor()
   assert.equal((await page.locator('#company').innerText()).toLowerCase(), company)
   await fits()
-  for (const value of ['   ', 'x'.repeat(1201), 'Equipo\u0001. Gotea. Falta volver.']) {
+  for (const value of [
+    '   ',
+    'x'.repeat(1201),
+    'Equipo\u009b. Gotea. Falta volver.',
+    'Equipo\u0001. Gotea. Falta volver.',
+  ]) {
     await note.fill(value)
     await run.click()
     assert.equal(await note.getAttribute('aria-invalid'), 'true')
@@ -92,7 +97,7 @@ async function journey(origin, company, width) {
   }
 
   for (const [selector, reason] of [
-    ['#incomplete', /pendiente/i],
+    ['#incomplete', /indica.*pendiente/i],
     ['#multiple', /separa/i],
   ]) {
     await page.locator(selector).click()

@@ -1,13 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseAnswer } from '../src/engine.mjs'
+import { assign } from '../src/engine.mjs'
 import { launch } from '../src/child.mjs'
-test('una truncación nunca produce un borrador', () => {
-  const responseText = '{"equipo":1,"incidencia":2,"pendiente":null}'
-  assert.deepEqual(parseAnswer({ responseText, stopReason: 'eogToken' }), JSON.parse(responseText))
-  assert.equal(parseAnswer({ responseText, stopReason: 'maxTokens' }), null)
-  assert.equal(parseAnswer({ responseText: 'inventado', stopReason: 'eogToken' }), null)
-})
 test('una sola solicitud activa, cierre y límite de tiempo', async (t) => {
   const file = new URL('./fake.mjs', import.meta.url)
   const c = await launch(file, 500)
@@ -21,13 +15,32 @@ test('una sola solicitud activa, cierre y límite de tiempo', async (t) => {
   await assert.rejects(c.ask(['otra']))
 })
 
-test('las selecciones del motor solo se traducen si corresponden a una única línea', async () => {
-  const { toPlan } = await import('../src/engine.mjs')
-  const lines = ['Gotea', 'Consola', 'Ver drenaje']
-  const selected = { equipo: lines[1], incidencia: lines[0], pendiente: lines[2] }
-  assert.deepEqual(toPlan(lines, selected), { equipo: 2, incidencia: 1, pendiente: 3 })
-  assert.equal(toPlan([...lines, 'Gotea'], selected).incidencia, null)
-  assert.equal(toPlan(lines, { ...selected, pendiente: 'Invento' }).pendiente, null)
-  assert.equal(toPlan(lines, { ...selected, extra: true }), null)
-  assert.equal(toPlan(lines, null), null)
+test('elige índices únicos y descarta trabajo ya realizado y casos sin evidencia', () => {
+  const note = ['Queda medir', 'Consola', 'No enfría', 'Ajusté las conexiones']
+  const votes = [
+    [0, 0.38, 0.31, 0.31],
+    [0.99, 0.01, 0, 0],
+    [0, 0.99, 0.01, 0],
+    [0, 0, 0.98, 0.02],
+  ]
+  assert.deepEqual(assign(note, votes), { equipo: 2, incidencia: 3, pendiente: 1 })
+  assert.equal(assign(note.slice(1), votes.slice(1)), null)
+  assert.equal(assign(note, votes.slice(1)), null)
+  assert.equal(assign(note, [votes[0], votes[1], votes[2], []]), null)
+  assert.equal(assign(note, [votes[0], votes[1], votes[2], [1, NaN, 0, 0]]), null)
+  assert.equal(
+    assign(['Split', 'Gotea', 'Visita del lunes'], [votes[1], votes[2], [0.01, 0.01, 0.01, 0.97]]),
+    null,
+  )
+  assert.equal(
+    assign(['Split', 'Gotea', 'Revisar', 'Cotizar'], [votes[1], votes[2], votes[3], votes[3]]),
+    null,
+  )
+})
+
+test('se distingue una terminación externa del cierre voluntario', async (t) => {
+  const child = await launch(new URL('./fake.mjs', import.meta.url))
+  t.after(() => child.close())
+  await assert.rejects(child.ask(['terminar']), { code: 'ENGINE_KILLED' })
+  assert.ok(child.failed)
 })

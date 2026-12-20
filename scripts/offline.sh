@@ -3,9 +3,10 @@ set -u
 mkdir -p runs || exit 2
 rm -f runs/offline.json || exit 2
 if [ "$(uname -s)" = Darwin ]; then
-  node scripts/offline-mac.mjs || exit $?
+  rc=0
+  node scripts/offline-mac.mjs || rc=$?
   npm run test:ui || exit 1
-  exit 0
+  exit "$rc"
 fi
 [ "$(uname -s)" = Linux ] || exit 2
 command -v strace >/dev/null || exit 2

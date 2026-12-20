@@ -8,7 +8,8 @@ export async function launch(file = new URL('../scripts/worker.mjs', import.meta
     calls = 0,
     busy = false,
     dead = false,
-    diagnostic = false
+    diagnostic = false,
+    killed = false
   const close = () => {
     if (!dead) {
       dead = true
@@ -21,9 +22,13 @@ export async function launch(file = new URL('../scripts/worker.mjs', import.meta
     diagnostic = true
     close()
   })
-  p.on('close', () => {
-    dead = true
-  })
+  const exited = new Promise((resolve) =>
+    p.once('close', (_, signal) => {
+      killed = signal === 'SIGKILL' && !dead
+      dead = true
+      resolve()
+    }),
+  )
   async function next(ms) {
     let timer
     try {
@@ -33,11 +38,14 @@ export async function launch(file = new URL('../scripts/worker.mjs', import.meta
           timer = setTimeout(() => reject(Error('Tiempo')), ms)
         }),
       ])
+      if (row.done) await Promise.race([exited, new Promise((resolve) => setTimeout(resolve, 250))])
       if (row.done || dead || row.value.length > 2048) throw Error('Canal')
       return JSON.parse(row.value)
     } catch {
       close()
-      throw Error('Motor no disponible')
+      throw Object.assign(Error('Motor no disponible'), {
+        code: killed ? 'ENGINE_KILLED' : 'ENGINE_UNAVAILABLE',
+      })
     } finally {
       clearTimeout(timer)
     }
@@ -85,7 +93,7 @@ export async function launch(file = new URL('../scripts/worker.mjs', import.meta
       return dead
     },
     get diagnostic() {
-      return diagnostic
+      return diagnostic || killed
     },
   }
 }

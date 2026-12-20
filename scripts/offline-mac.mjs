@@ -20,7 +20,7 @@ function confirmed(controls) {
 }
 export function macCheck(controls, run, r) {
   if (!confirmed(controls)) return 2
-  if (run.signal === 'SIGKILL') return 1
+  if (run.signal === 'SIGKILL' || (run.status === 1 && !r)) return 1
   if (r?.mode !== 'real' || r.inferences !== 50 || !(r.enginePeakKiB > 0) || run.status !== r.code)
     return 2
   return [0, 1].includes(r.code) ? r.code : 2
@@ -39,14 +39,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const controls = ['process.exit(0)', tcp, udp, child].map((script) => isolated('-e', script))
     if (!confirmed(controls)) throw Error()
     const run = isolated('scripts/check.mjs', 'real')
-    const r = JSON.parse(readFileSync('runs/real.json', 'utf8'))
+    let r
+    try {
+      r = JSON.parse(readFileSync('runs/real.json', 'utf8'))
+    } catch {
+      r = null
+    }
     const code = macCheck(controls, run, r)
     const summary = {
       code,
-      commit: r.commit,
-      stamp: r.stamp,
-      backend: r.backend,
+      commit: r?.commit,
+      stamp: r?.stamp,
+      backend: r?.backend,
       profile,
+      isolatedRunComplete: r?.inferences === 50 && run.status === r.code && [0, 1].includes(r.code),
       controls,
       run,
       scope: 'Proceso de evaluación y descendientes en macOS. La interfaz se prueba por separado.',

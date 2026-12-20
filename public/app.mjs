@@ -15,6 +15,7 @@ const states = {
   no_disponible: 'Modelo no disponible',
 }
 const advice = {
+  pendiente: 'Indica el trabajo pendiente en una frase separada.',
   varios: 'Separa los equipos en notas distintas e indica la incidencia de cada uno.',
   contradiccion: 'Hay datos contradictorios. Aclara el síntoma observado.',
   realizado: 'Distingue lo ya realizado del trabajo pendiente.',
@@ -190,7 +191,7 @@ run.onclick = async () => {
     ? 'Escribe una nota o elige un ejemplo.'
     : value.length > 1200
       ? 'Reduce la nota a 1200 caracteres como máximo.'
-      : /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u.test(value)
+      : /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/u.test(value)
         ? 'Quita los caracteres de control de la nota.'
         : ''
   if (error) {

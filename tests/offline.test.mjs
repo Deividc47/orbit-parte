@@ -22,6 +22,8 @@ test('macOS exige proceso de control normal y bloqueo de TCP y UDP incluso en hi
   assert.equal(macCheck([ok, blocked, blocked, blocked], ok, r), 0)
   assert.equal(macCheck([ok, blocked, ok, blocked], ok, r), 2)
   assert.equal(macCheck([ok, blocked, blocked, blocked], blocked, r), 1)
+  assert.equal(macCheck([ok, blocked, blocked, blocked], { status: 1 }, null), 1)
+  assert.equal(macCheck([ok, blocked, blocked, blocked], { status: 2 }, null), 2)
   assert.equal(macCheck([ok, blocked, blocked, blocked], ok, { ...r, inferences: 49 }), 2)
   assert.equal(macCheck([ok, blocked, blocked, blocked], { status: 1 }, { ...r, code: 1 }), 1)
 })

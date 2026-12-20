@@ -94,8 +94,8 @@ async function run() {
 }
 try {
   process.exitCode = await run()
-} catch {
-  process.exitCode = child?.diagnostic ? 1 : 2
+} catch (error) {
+  process.exitCode = child?.diagnostic || error.code === 'ENGINE_KILLED' ? 1 : 2
   console.error('No se pudo validar la ejecución')
 } finally {
   child?.close()

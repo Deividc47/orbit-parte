@@ -53,3 +53,31 @@ test('una nota breve y habitual se puede resolver sin el modelo', async () => {
   const r = await extract('Aire de ventana. Bota agua. Pendiente revisar manguera.', 'reglas')
   assert.equal(r.state, 'borrador')
 })
+
+test('descarta síntomas negados, contradicciones con ubicación y equipos mezclados', async () => {
+  for (const note of [
+    'Split. No gotea. Falta revisar.',
+    'Split. No enfría en sala. Enfría en sala. Falta revisar.',
+    'Split y unidad central. Una gotea. Falta revisar.',
+  ]) {
+    for (const method of ['modelo', 'reglas'])
+      assert.equal(
+        (await extract(note, method, async () => ({ equipo: 1, incidencia: 2, pendiente: 3 }))).state,
+        'revision',
+        note,
+      )
+  }
+  await assert.rejects(extract('Split. Gotea\u009b. Falta volver.', 'modelo', async () => assert.fail()))
+  assert.equal((await extract('Split. Gotea. Se lavó el filtro.', 'reglas')).reason, 'pendiente')
+})
+
+test('vocabulario de servicio y abreviaturas habituales', async () => {
+  for (const note of [
+    'A/A de la sala. Bota mucha agua. Toca revisar drenaje.',
+    'AA de techo. Hace bulla al encender. Pendiente ajustar.',
+    'A/C central. Muestra el código E3. Hay que volver.',
+    'Mini split. Se forma escarcha. Se debe examinar.',
+  ]) {
+    assert.equal((await extract(note, 'reglas')).state, 'borrador', note)
+  }
+})

@@ -6,7 +6,7 @@ export function split(note) {
     typeof note !== 'string' ||
     !note.trim() ||
     note.length > 1200 ||
-    /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/u.test(note)
+    /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/u.test(note)
   )
     throw Error('Entrada')
   const parts = []
@@ -28,13 +28,25 @@ export function guard(parts) {
     note
       .replace(/aire acondicionado (?:tipo )?(?=mini ?split|split|consola|cassette)/g, '')
       .match(
-        /\b(split|minisplit|consola|manejadora|condensadora|evaporadora|chiller|aire acondicionado|fan coil|cassette|aire de ventana)\b/g,
+        /\b(split|minisplit|consola|manejadora|condensadora|evaporadora|chiller|aire acondicionado|fan coil|cassette|unidad central|aire de ventana)\b/g,
       ) || []
-  if (/\b(gotea|vibra|enciende|enfria)\b/.test(note)) {
-    const phrases = parts.map((p) => fold(p.text))
-    for (const verb of ['gotea', 'vibra', 'enciende', 'enfria'])
-      if (phrases.some((x) => x === 'no ' + verb) && phrases.includes(verb)) return 'contradiccion'
+  const verbs = new Map()
+  for (const { text } of parts) {
+    const matches = fold(text).matchAll(
+      /\b(no\s+)?(gotea|vibra|enciende|enfria|arranca|prende|funciona|bota agua)\b/g,
+    )
+    for (const [, negation, verb] of matches) {
+      const negative = Boolean(negation)
+      if (verbs.has(verb) && verbs.get(verb) !== negative) return 'contradiccion'
+      verbs.set(verb, negative)
+    }
   }
+  if (
+    /\b(no (gotea|vibra|bota agua|hace ruido|pierde agua|hay fugas?)|sin (fugas?|ruido|problemas?))\b/.test(
+      note,
+    )
+  )
+    return 'duda'
   if (parts.length < 3) return 'separar'
   if (
     devices.length > 1 ||
@@ -55,6 +67,7 @@ export function project(parts, plan) {
   if (!plan || Array.isArray(plan) || Object.keys(plan).sort().join() !== keys.join())
     return review('formato')
   const ids = keys.map((k) => plan[k])
+  if (plan.equipo && plan.incidencia && plan.pendiente === null) return review('pendiente')
   if (ids.some((i) => !Number.isInteger(i) || i < 1 || i > parts.length) || new Set(ids).size !== 3)
     return review('evidencia')
   const fields = Object.fromEntries(keys.map((k) => [k, parts[plan[k] - 1]]))
