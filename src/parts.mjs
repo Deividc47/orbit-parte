@@ -71,7 +71,6 @@ export function project(parts, plan) {
   if (ids.some((i) => !Number.isInteger(i) || i < 1 || i > parts.length) || new Set(ids).size !== 3)
     return review('evidencia')
   const fields = Object.fromEntries(keys.map((k) => [k, parts[plan[k] - 1]]))
-  if (finished(fields.pendiente.text)) return review('realizado')
   return { state: 'borrador', fields }
 }
 export function finished(text) {
