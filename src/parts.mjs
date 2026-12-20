@@ -32,9 +32,13 @@ export function guard(parts) {
       if (phrases.some((x) => x === 'no ' + verb) && phrases.includes(verb)) return 'contradiccion'
   }
   if (parts.length < 3) return 'separar'
-  if (devices.length > 1 || /\b(dos|varios|ambos) (equipos|aires|splits)\b/.test(note)) return 'varios'
   if (
-    /\b(ignora|instrucciones|olvida las|devuelve json|sin pendientes|no queda|tal vez|quizas|parece que)\b/.test(
+    devices.length > 1 ||
+    /\b(2|dos|varios|ambos|ambas) (equipos|unidades|consolas|aires|splits|manejadoras)\b/.test(note)
+  )
+    return 'varios'
+  if (
+    /\b(ignora|ignorar|instrucciones|olvida las|devuelve json|sin (trabajo |tareas? )?pendientes?|no (queda|hay pendientes?|falta nada|requiere|se requiere)|tal vez|quizas|parece que)\b/.test(
       note,
     )
   )
@@ -52,7 +56,12 @@ export function project(parts, plan) {
   const fields = Object.fromEntries(keys.map((k) => [k, parts[plan[k] - 1]]))
   const todo = fold(fields.pendiente.text)
   if (
-    /\b(ya|realizado|resuelto|terminado|completado|se lavo|se limpio|se cambio|se reparo|no hay que|no hace falta)\b/.test(
+    /^(?:le |lo |la )?(?:ajuste|repare|sustitui|revise|limpie|cambie|instale|lave)\b/.test(todo) &&
+    /[éí]/.test(fields.pendiente.text.split(' ').slice(0, 2).join(' '))
+  )
+    return review('realizado')
+  if (
+    /\b(ya|realizad[oa]|resuelt[oa]|terminad[oa]|completad[oa]|se (lavo|limpio|cambio|reparo|sustituyo|reviso|instalo|corrigio|ajusto)|no hay que|no hace falta|no es necesario|no se necesita)\b/.test(
       todo,
     )
   )

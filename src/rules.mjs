@@ -1,8 +1,11 @@
 import { fold } from './parts.mjs'
 const patterns = {
-  equipo: /\b(split|consola|aire acondicionado|manejadora|condensadora|chiller|btu)\b/,
-  incidencia: /\b(gotea|no enfria|ruido|no arranca|vibra|fuga|no enciende|se apaga)\b/,
-  pendiente: /\b(queda|pendiente|falta|por hacer|hay que|volver a)\b/,
+  equipo:
+    /\b(split|consola|aire acondicionado|manejadora|condensadora|chiller|btu|evaporadora|minisplit|aire de ventana|fan coil|unidad central|cassette)\b/,
+  incidencia:
+    /\b(gotea|no enfria|ruido|no arranca|vibra|fuga|no enciende|se apaga|bota agua|no prende|no funciona|pierde agua|hace hielo|enfria poco|se congela|se dispara)\b/,
+  pendiente:
+    /\b(queda|pendiente|falta|por hacer|hay que|volver a|programar|por realizar|regresar|se debe)\b/,
 }
 export function rules(parts) {
   return Object.fromEntries(
