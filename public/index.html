@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbit Parte · Parte de visita</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="14" fill="#3157e3" stroke="none"/>
+          <ellipse cx="22" cy="22" rx="23" ry="7.4" transform="rotate(-37 22 22)" stroke="#88afff" stroke-width="2.8"/>
+          <circle cx="38" cy="7" r="3.5" fill="#133292" stroke="none"/>
+        </svg>
+        Orbit <span>Parte</span>
+      </div>
+      <div class="session">
+        <span class="company">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V4h10v17m0-11h5v11M9 8h2m-2 4h2m-2 4h2"/></svg>
+          <span class="optional">Empresa</span> <strong id="company">…</strong>
+        </span>
+        <span id="status" role="status">Conectando…</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Parte de visita</h1>
+        <p>Convierte una nota de climatización en un borrador y verifica cada dato en el texto original.</p>
+      </div>
+      <svg class="unit" viewBox="0 0 330 140" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="5" cy="5" r=".9" fill="#bccded" stroke="none"/>
+          </pattern>
+        </defs>
+        <path fill="url(#grid)" stroke="none" d="M0 10h330v120H0z"/>
+        <g stroke="#819fe0" stroke-width="1.3">
+          <path d="M24 34v12m-6-6h12m256 52v12m-6-6h12m-248 4v8m-4-4h8"/>
+          <path d="M273 52h26l12-12M15 76h37l12-12"/>
+          <circle cx="313" cy="38" r="3" fill="white"/><circle cx="12" cy="76" r="3" fill="white"/>
+        </g>
+        <g stroke="#4364b7" stroke-width="1.6" transform="translate(65 23)">
+          <path d="M0 12Q0 5 8 4L24 0H202Q210 0 210 8V47Q210 53 204 56L191 62H11Q0 62 0 51Z" fill="#d7e4ff"/>
+          <rect x="0" y="5" width="194" height="57" rx="9" fill="#fdfefe"/>
+          <path d="M1 42H193M195 43L209 38"/>
+          <path d="M13 49H181L178 62H16Z" fill="#8facf8"/>
+          <path d="M15 55H178" stroke="#f9fcff"/>
+          <circle cx="174" cy="31" r="2" fill="#14a27d" stroke="none"/>
+          <path d="M159 31h7M86 16h20" stroke="#90a8dd" stroke-width="2.5"/>
+          <path stroke="#6996ed" stroke-width="2.2" d="M44 69q-3 16-22 16H10m57-16q-5 28-28 28H26m68-28v33m26-33q4 28 30 28h14m-20-28q4 16 23 16h11"/>
+        </g>
+      </svg>
+    </div>
+    <div class="workspace">
+      <div class="editor card">
+        <div class="title">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8M9 15l1-4L19 2l3 3-9 9z"/></svg>
+            <label for="note">Nota del técnico</label>
+          </h2>
+          <button id="clear">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7"/></svg>
+            Limpiar
+          </button>
+        </div>
+        <div class="paper">
+          <textarea id="note" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off"
+            spellcheck="false" aria-describedby="count warning"
+            placeholder="Escribe o pega una nota ficticia. Separa el equipo, la incidencia y el trabajo pendiente con puntos."></textarea>
+          <div class="meta">
+            <span id="source" role="status"></span>
+            <span id="count">0 / 1200</span>
+          </div>
+        </div>
+        <p id="warning" role="alert"></p>
+        <div class="examples" role="group" aria-label="Cargar ejemplo">
+          <h3>Probar con un ejemplo</h3>
+          <div>
+            <button id="sample">Visita completa</button>
+            <button id="incomplete">Sin pendiente</button>
+            <button id="multiple">Dos equipos</button>
+          </div>
+        </div>
+        <button id="run" disabled aria-controls="comparison">
+          Preparar parte
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="comparison card" id="comparison">
+        <div class="title">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 9h18"/></svg>
+            Comparación
+          </h2>
+          <span id="phase">Sin preparar</span>
+        </div>
+        <div class="results">
+          <section aria-labelledby="rules-title">
+            <h3 id="rules-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 2 2 4-4m-6 13 2 2 4-4m3-9h9m-9 11h9"/></svg>
+              Reglas
+            </h3>
+            <div id="reglas"></div>
+          </section>
+          <section aria-labelledby="model-title">
+            <h3 id="model-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 5V2m6 3V2m-6 20v-3m6 3v-3M2 9h3m-3 6h3m14-6h3m-3 6h3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+              Modelo local
+            </h3>
+            <div id="modelo"></div>
+          </section>
+        </div>
+        <div class="summary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>
+          <p id="message" role="status"></p>
+          <p class="guide">Al preparar el parte, selecciona un campo para localizar su origen en la nota.</p>
+        </div>
+      </div>
+    </div>
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+      <p>Procesamiento local. La nota no se guarda y el borrador no modifica órdenes.</p>
+    </footer>
+  </main>
+  <template id="field">
+    <button class="field">
+      <span></span>
+      <strong></strong>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </template>
+</body>
+</html>
