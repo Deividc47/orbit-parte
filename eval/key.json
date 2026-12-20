@@ -1,0 +1,352 @@
+{
+  "P01": {
+    "equipo": {
+      "text": "El split de la sala",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "no enfría bien por las tardes",
+      "start": 21
+    },
+    "pendiente": {
+      "text": "Queda pendiente revisar la carga de refrigerante",
+      "start": 52
+    }
+  },
+  "P02": {
+    "equipo": {
+      "text": "Aire de ventana del comedor",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "Suena como si algo rozara por dentro",
+      "start": 29
+    },
+    "pendiente": {
+      "text": "Mañana hay que revisar la hélice",
+      "start": 67
+    }
+  },
+  "P03": {
+    "equipo": {
+      "text": "La consola de pared del estudio",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "gotea por la esquina izquierda",
+      "start": 33
+    },
+    "pendiente": {
+      "text": "Falta destapar el desagüe",
+      "start": 65
+    }
+  },
+  "P04": {
+    "equipo": {
+      "text": "Casete de techo del salón",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "Se apaga a los pocos minutos",
+      "start": 27
+    },
+    "pendiente": {
+      "text": "en la próxima visita toca medir el voltaje",
+      "start": 57
+    }
+  },
+  "P05": {
+    "equipo": {
+      "text": "Unidad de piso techo del almacén",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "tira muy poco aire",
+      "start": 34
+    },
+    "pendiente": {
+      "text": "hay que volver a limpiar la turbina",
+      "start": 54
+    }
+  },
+  "P06": {
+    "equipo": {
+      "text": "Es el aire de la oficina",
+      "start": 32
+    },
+    "incidencia": {
+      "text": "La pantalla parpadea sin parar",
+      "start": 0
+    },
+    "pendiente": {
+      "text": "Queda por probar la tarjeta de control",
+      "start": 58
+    }
+  },
+  "P07": {
+    "equipo": {
+      "text": "El minisplit del cuarto de atrás",
+      "start": 41
+    },
+    "incidencia": {
+      "text": "está sudando por el costado",
+      "start": 75
+    },
+    "pendiente": {
+      "text": "Falta cambiar el aislante de la tubería",
+      "start": 0
+    }
+  },
+  "P08": {
+    "equipo": {
+      "text": "Es la manejadora del pasillo",
+      "start": 78
+    },
+    "incidencia": {
+      "text": "Huele a humedad al arrancar",
+      "start": 0
+    },
+    "pendiente": {
+      "text": "hay que lavar el serpentín en la próxima visita",
+      "start": 29
+    }
+  },
+  "P09": {
+    "equipo": {
+      "text": "El aire de ventana de la cocina",
+      "start": 38
+    },
+    "incidencia": {
+      "text": "zumba y no arranca",
+      "start": 71
+    },
+    "pendiente": {
+      "text": "El lunes toca sustituir el capacitor",
+      "start": 0
+    }
+  },
+  "P10": {
+    "equipo": {
+      "text": "El equipo es un split de pared",
+      "start": 49
+    },
+    "incidencia": {
+      "text": "Sale hielo por la rejilla",
+      "start": 0
+    },
+    "pendiente": {
+      "text": "Queda pendiente comprobar el sensor de temperatura",
+      "start": 81
+    }
+  },
+  "P11": {
+    "equipo": {
+      "text": "El aire del colmado",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "se queda soplando caliente al ratico",
+      "start": 21
+    },
+    "pendiente": {
+      "text": "Hay que venir mañana a buscar la fuga",
+      "start": 59
+    }
+  },
+  "P12": {
+    "equipo": {
+      "text": "A/A del salón de belleza",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "Bota un reguero de agua por el frente",
+      "start": 26
+    },
+    "pendiente": {
+      "text": "falta nivelar la bandeja",
+      "start": 65
+    }
+  },
+  "P13": {
+    "equipo": {
+      "text": "es la condensadora del patio",
+      "start": 39
+    },
+    "incidencia": {
+      "text": "Mete una bulla tremenda cuando prende",
+      "start": 0
+    },
+    "pendiente": {
+      "text": "Queda apretar los soportes",
+      "start": 69
+    }
+  },
+  "P14": {
+    "equipo": {
+      "text": "La consola del aposento",
+      "start": 34
+    },
+    "incidencia": {
+      "text": "no hace caso cuando le dan a apagar",
+      "start": 59
+    },
+    "pendiente": {
+      "text": "Hay que traerle un control nuevo",
+      "start": 0
+    }
+  },
+  "P15": {
+    "equipo": {
+      "text": "El inverter de la galería",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "enfría un chin nada más",
+      "start": 27
+    },
+    "pendiente": {
+      "text": "Queda por medir la presión de succión",
+      "start": 52
+    }
+  },
+  "P16": {
+    "equipo": {
+      "text": "Split del área de caja",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "Se le forma escarcha en el tubo fino",
+      "start": 24
+    },
+    "pendiente": {
+      "text": "falta verificar la presión del sistema",
+      "start": 83
+    }
+  },
+  "P17": {
+    "equipo": {
+      "text": "El casete de recepción",
+      "start": 22
+    },
+    "incidencia": {
+      "text": "sigue botando agua por el centro",
+      "start": 46
+    },
+    "pendiente": {
+      "text": "Hay que cambiar la bomba de drenaje",
+      "start": 80
+    }
+  },
+  "P18": {
+    "equipo": {
+      "text": "El aire central del consultorio",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "no corta al llegar a la temperatura indicada",
+      "start": 33
+    },
+    "pendiente": {
+      "text": "Queda pendiente calibrar el termostato",
+      "start": 106
+    }
+  },
+  "P19": {
+    "equipo": {
+      "text": "Es la unidad exterior del salón de reuniones",
+      "start": 27
+    },
+    "incidencia": {
+      "text": "Da un golpe seco al parar",
+      "start": 0
+    },
+    "pendiente": {
+      "text": "El viernes toca reemplazar las gomas de la base",
+      "start": 90
+    }
+  },
+  "P20": {
+    "equipo": {
+      "text": "El aire portátil de la tienda",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "marca depósito lleno aun estando vacío",
+      "start": 31
+    },
+    "pendiente": {
+      "text": "Falta cambiar el flotador",
+      "start": 71
+    }
+  },
+  "P21": {
+    "equipo": {
+      "text": "el split de 18,000 BTU",
+      "start": 21
+    },
+    "incidencia": {
+      "text": "se apaga cada 12 minutos",
+      "start": 45
+    },
+    "pendiente": {
+      "text": "queda por medir el consumo en amperios",
+      "start": 71
+    }
+  },
+  "P22": {
+    "equipo": {
+      "text": "La manejadora de 2,5 toneladas",
+      "start": 0
+    },
+    "incidencia": {
+      "text": "apenas sopla por 2 de las 6 rejillas",
+      "start": 45
+    },
+    "pendiente": {
+      "text": "Mañana toca inspeccionar los ductos",
+      "start": 83
+    }
+  },
+  "P23": {
+    "equipo": {
+      "text": "El aire de ventana de 12,000 BTU",
+      "start": 24
+    },
+    "incidencia": {
+      "text": "no baja de 27,5 °C",
+      "start": 58
+    },
+    "pendiente": {
+      "text": "Hay que probar el termistor en la próxima vuelta",
+      "start": 78
+    }
+  },
+  "P24": {
+    "equipo": {
+      "text": "la condensadora de 3 toneladas",
+      "start": 68
+    },
+    "incidencia": {
+      "text": "vibra bastante a los 5 minutos de arrancar",
+      "start": 99
+    },
+    "pendiente": {
+      "text": "Queda pendiente instalar 2 soportes de goma",
+      "start": 0
+    }
+  },
+  "P25": {
+    "equipo": {
+      "text": "El minisplit de 9,000 BTU",
+      "start": 48
+    },
+    "incidencia": {
+      "text": "muestra el código E6 a los 30 segundos",
+      "start": 75
+    },
+    "pendiente": {
+      "text": "falta revisar el cable de comunicación",
+      "start": 115
+    }
+  }
+}

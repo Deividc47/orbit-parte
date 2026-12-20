@@ -1,0 +1,102 @@
+[
+  {
+    "id": "P01",
+    "note": "El split de la sala, no enfría bien por las tardes. Queda pendiente revisar la carga de refrigerante."
+  },
+  {
+    "id": "P02",
+    "note": "Aire de ventana del comedor. Suena como si algo rozara por dentro. Mañana hay que revisar la hélice."
+  },
+  {
+    "id": "P03",
+    "note": "La consola de pared del estudio, gotea por la esquina izquierda. Falta destapar el desagüe."
+  },
+  {
+    "id": "P04",
+    "note": "Casete de techo del salón. Se apaga a los pocos minutos; en la próxima visita toca medir el voltaje."
+  },
+  {
+    "id": "P05",
+    "note": "Unidad de piso techo del almacén, tira muy poco aire, hay que volver a limpiar la turbina."
+  },
+  {
+    "id": "P06",
+    "note": "La pantalla parpadea sin parar. Es el aire de la oficina. Queda por probar la tarjeta de control."
+  },
+  {
+    "id": "P07",
+    "note": "Falta cambiar el aislante de la tubería. El minisplit del cuarto de atrás, está sudando por el costado."
+  },
+  {
+    "id": "P08",
+    "note": "Huele a humedad al arrancar; hay que lavar el serpentín en la próxima visita. Es la manejadora del pasillo."
+  },
+  {
+    "id": "P09",
+    "note": "El lunes toca sustituir el capacitor. El aire de ventana de la cocina, zumba y no arranca."
+  },
+  {
+    "id": "P10",
+    "note": "Sale hielo por la rejilla, en el local de abajo. El equipo es un split de pared. Queda pendiente comprobar el sensor de temperatura."
+  },
+  {
+    "id": "P11",
+    "note": "El aire del colmado, se queda soplando caliente al ratico. Hay que venir mañana a buscar la fuga."
+  },
+  {
+    "id": "P12",
+    "note": "A/A del salón de belleza. Bota un reguero de agua por el frente; falta nivelar la bandeja."
+  },
+  {
+    "id": "P13",
+    "note": "Mete una bulla tremenda cuando prende, es la condensadora del patio. Queda apretar los soportes."
+  },
+  {
+    "id": "P14",
+    "note": "Hay que traerle un control nuevo. La consola del aposento, no hace caso cuando le dan a apagar."
+  },
+  {
+    "id": "P15",
+    "note": "El inverter de la galería, enfría un chin nada más. Queda por medir la presión de succión."
+  },
+  {
+    "id": "P16",
+    "note": "Split del área de caja. Se le forma escarcha en el tubo fino. Ya lavé los filtros; falta verificar la presión del sistema."
+  },
+  {
+    "id": "P17",
+    "note": "Se limpió la bandeja. El casete de recepción, sigue botando agua por el centro. Hay que cambiar la bomba de drenaje."
+  },
+  {
+    "id": "P18",
+    "note": "El aire central del consultorio, no corta al llegar a la temperatura indicada. Probé el control de pared. Queda pendiente calibrar el termostato."
+  },
+  {
+    "id": "P19",
+    "note": "Da un golpe seco al parar. Es la unidad exterior del salón de reuniones. Ya fijé la tapa. El viernes toca reemplazar las gomas de la base."
+  },
+  {
+    "id": "P20",
+    "note": "El aire portátil de la tienda, marca depósito lleno aun estando vacío. Falta cambiar el flotador. El tanque ya lo vacié."
+  },
+  {
+    "id": "P21",
+    "note": "En el segundo nivel, el split de 18,000 BTU, se apaga cada 12 minutos; queda por medir el consumo en amperios."
+  },
+  {
+    "id": "P22",
+    "note": "La manejadora de 2,5 toneladas. Al mediodía, apenas sopla por 2 de las 6 rejillas.\nMañana toca inspeccionar los ductos."
+  },
+  {
+    "id": "P23",
+    "note": "¡Qué calor en el salón!\nEl aire de ventana de 12,000 BTU, no baja de 27,5 °C. Hay que probar el termistor en la próxima vuelta."
+  },
+  {
+    "id": "P24",
+    "note": "Queda pendiente instalar 2 soportes de goma; en el techo del anexo, la condensadora de 3 toneladas\nvibra bastante a los 5 minutos de arrancar."
+  },
+  {
+    "id": "P25",
+    "note": "¿A qué hora fue la prueba? A las 3 de la tarde.\nEl minisplit de 9,000 BTU, muestra el código E6 a los 30 segundos; falta revisar el cable de comunicación."
+  }
+]
