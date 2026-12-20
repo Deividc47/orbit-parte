@@ -1,0 +1,24 @@
+{
+  "name": "orbit-parte",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "start": "node server.mjs norte",
+    "model": "node scripts/model.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "node tests/browser.mjs",
+    "check": "node scripts/check.mjs base",
+    "bench": "node scripts/check.mjs real",
+    "verify:offline": "bash scripts/offline.sh"
+  },
+  "optionalDependencies": {
+    "node-llama-cpp": "3.22.4"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
