@@ -1,30 +1,52 @@
 # Orbit Parte
 
-[Español](README.md) · [Pilot results in Spanish](docs/aceptacion.md) · [Mobile view](docs/img/parte-movil.png)
+[![GitHub Actions](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml) · [Español](README.md) · [Try the demo](#try-the-demo) · [Evaluation in Spanish](docs/aceptacion.md) · [Mobile view](docs/img/parte-movil.png)
 
-**Turn Spanish HVAC field notes into a verifiable visit report.** A technician compares a rule-based draft with a local Qwen classifier. Selecting a field highlights the exact words in the original note. Once prepared, the app works without Internet access.
+**Local AI for HVAC service reports.** At the end of a visit, a technician pastes Spanish field notes and checks the equipment, reported fault and outstanding work. Each field highlights the exact words that support it, even without cell coverage.
 
-![Orbit Parte highlights the pending task in the note alongside both drafts](docs/img/parte.png)
+![Orbit Parte compares rules and Qwen. Selecting pending work highlights “Queda revisar desagüe” in the original note.](docs/img/parte.png)
 
-## Try it in 90 seconds
+## What still needs doing?
 
-Use Node.js 22.23.4, npm 10.9.9 and Git. To try the rules without downloading weights, run these commands at the repository root.
+> Queda revisar desagüe. Split de 12,000 BTU. Gotea por el frente. Se lavó el filtro.
+
+The technician still needs to check the drain. The filter has already been washed. Remove the first sentence and the app requests review. Mention two units with one reported fault and it asks for separate notes. The technician makes the final decision.
+
+Orbit Parte is a standalone Orbit module designed for field service in the Dominican Republic. After initial setup, inference runs on the technician’s machine without API keys or an external inference service.
+
+## What the model added
+
+Both methods processed the same [25 synthetic notes](eval/notes.json). A report counted as correct only if all three quotes and their exact positions matched the [independent answer key](eval/key.json). A second pass reversed the order.
+
+| Method | Correct reports per pass | Complete notes sent for review | Improper drafts on 10 ambiguous cases | p95 latency |
+| --- | ---: | ---: | ---: | ---: |
+| Spanish rules | 2/25 | 23 | 0 | 0.18 ms |
+| Local Qwen2.5 1.5B | **25/25** | **0** | **0** | **768 ms** |
+
+The rules requested review on 23 cases that Qwen resolved. This measures coverage against this particular rule set. The interface still requests human review when the methods disagree.
+
+The initial JSON phrase selector scored 11/25 on a different set, which then became development data. The fragment classifier was evaluated on a fresh, independently annotated set. The table shows results for that second set on an **Apple M1 Max with 64 GiB and Metal**. With networking blocked, accuracy held and p95 was 849 ms. Time saved on real visits remains unmeasured. [Method, resource use and limitations](docs/aceptacion.md)
+
+## Try the demo
+
+With Git, Node.js 22.23.4 and npm 10.9.9, start with the rules alone to skip the model download.
 
 ```sh
+git clone https://github.com/Deividc47/orbit-parte.git
+cd orbit-parte
 npm ci --omit=optional
 npm start
 ```
 
-Open [Orbit Parte on this machine](http://127.0.0.1:4324). The default profile is Norte. Rules remain available when the model is missing.
+Open [127.0.0.1:4324](http://127.0.0.1:4324). **Modelo no disponible** is expected with this setup.
 
-1. Choose **Visita completa** and **Preparar parte**. Select **Trabajo pendiente**. The note should highlight “Queda revisar desagüe”. The filter was already cleaned.
-2. Choose **Sin pendiente** and run it again. The missing task calls for human review.
-3. Try **Dos equipos**. The app asks for separate notes to avoid attributing a fault to the wrong unit.
-4. Edit the note during inference. Stale results disappear. **Limpiar** clears the note and drafts.
+1. Choose **Visita completa** and **Preparar parte**. Select **Trabajo pendiente** to highlight “Queda revisar desagüe”.
+2. Try **Sin pendiente** and **Dos equipos**. Check why each note requires review.
+3. Edit the note during inference or select **Limpiar**. The app discards stale results.
 
-## Compare with local AI
+### Enable Qwen
 
-Stop the server. Connect once to install the runtime and download [Qwen2.5-1.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9). The 1.12 GB file is stored under `.models/`. The [loader](src/weights.mjs) checks file size and SHA-256. Normal startup uses the installed binary and weights.
+Stop the server. Connect once to install the runtime and prepare [Qwen2.5-1.5B-Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9). The [downloader](scripts/model.mjs) verifies file size and SHA-256 before storing 1.12 GB under `.models/`.
 
 ```sh
 npm ci --include=optional
@@ -33,20 +55,26 @@ node scripts/smoke.mjs
 npm start
 ```
 
-Wait for **Modelo listo**. The runtime uses Metal on Apple Silicon and requests CPU elsewhere. A compatible `node-llama-cpp` binary is required. If inference stops, check the installation, restart the server and reload the tab. Each inference request has a 30-second timeout.
+Wait for **Modelo listo** and repeat the visit. The runtime uses Metal on Apple Silicon and requests CPU elsewhere. A compatible `node-llama-cpp` binary is required. If the worker stops or exceeds 30 seconds, the rules remain available. Check the installation, restart the server and reload the tab to recover inference.
 
-## How the pilot works
+## How a report is built
 
-- The [server](src/http.mjs) binds to `127.0.0.1` and validates the company, origin and running instance. Run `node server.mjs sur` for a multi-module company or `node server.mjs este` to check the disabled module returns 404. Use one profile per process. Reload old tabs after restart.
-- The [splitter](src/parts.mjs) preserves UTF-16 offsets and quantities such as “12,000”. Use one unit per note and one phrase per fact. Limits are 1,200 UTF-16 code units and 24 fragments.
-- The [rules](src/rules.mjs) look for Spanish service terms. A separate [worker](src/engine.mjs) scores each phrase as equipment, incident, pending work or other. It selects three distinct indices or requests review. The API reconstructs the quotes directly from the input.
-- Literal evidence establishes provenance. A quote can still be misclassified. Check the result even when both methods agree. The app uses synthetic examples, has no production authentication and keeps no history. It does not transmit notes externally, diagnose faults or update orders.
+| Stage | Engineering decision |
+| --- | --- |
+| [Segmentation](src/parts.mjs) | Preserve the original string and UTF-16 offsets. Keep quantities such as “12,000” intact. |
+| [Rules](src/rules.mjs) and [model](src/engine.mjs) | Rules match Spanish service terms. A separate worker scores each fragment as equipment, incident, pending work or other with a fresh context per note. |
+| [Validation](src/extract.mjs) | Require three distinct valid indices. Reconstruct quotes from the original and reject ambiguous assignments or completed work proposed as pending. |
+| [Review](public/app.mjs) | Each selection highlights its source. A literal quote can still be misclassified, so the technician checks the draft. |
 
-## Local result
+The [server](src/http.mjs) listens on `127.0.0.1`. **Norte** enables Parte, **Sur** enables several modules and **Este** disables Parte. Stop the current server before trying `node server.mjs sur` or `node server.mjs este`. Este returns 404. Changing installations invalidates existing tabs.
 
-On an Apple M1 Max, Qwen matched all three fields on **25/25 notes** in both passes, with a **768 ms p95**. The rules completed 2/25 and requested review for the other 23. Both methods abstained on all ten controls. This is a single synthetic sample. The [evaluation record](docs/aceptacion.md) describes the first iteration, controls and limits.
+Use synthetic data, one unit per note and one phrase per fact. Limits are 1,200 UTF-16 code units and 24 fragments. Profiles simulate module selection. The pilot has no production authentication, keeps no history and never updates orders.
 
-## Reproduce the evaluation
+## A regression GitHub blocked
+
+[Controlled pull request #1](https://github.com/Deividc47/orbit-parte/pull/1) removed a validation step. “Se cambió correa” (the belt was replaced) became pending work. [Three tests failed](https://github.com/Deividc47/orbit-parte/actions/runs/50697574705/job/156438807508) and GitHub blocked the merge. The pull request was closed without merging. The [baseline](https://github.com/Deividc47/orbit-parte/actions/runs/50697513434/job/156438622144) passed 25 tests and four Chromium journeys.
+
+The [required GitHub Actions check](.github/workflows/check.yml) covers contracts, rules and desktop and mobile UI flows with a test double. After installation, run the same checks locally.
 
 ```sh
 npm test
@@ -55,7 +83,9 @@ npx playwright install chromium
 npm run test:ui
 ```
 
-The [CI workflow](.github/workflows/check.yml) covers contracts, rules and Chromium with a test double. For a real evaluation, use the full installation and stop the demo before measuring.
+### Evaluate with real weights
+
+With the full installation and the demo stopped, run the live test and save the ordinary benchmark before repeating it under network isolation.
 
 ```sh
 npm run test:live
@@ -64,6 +94,4 @@ cp runs/real.json runs/real-sin-traza.json
 npm run verify:offline
 ```
 
-The offline check repeats the benchmark and overwrites `runs/real.json`. On macOS it uses `sandbox-exec` with local controls. Linux requires `unshare`, enabled user and network namespaces and `strace`. Browser traffic is tested separately. Reports under `runs/` stay out of Git.
-
-The `check`, `bench` and `verify:offline` commands return **0** on success, **1** for a regression or missed threshold, **2** for incomplete evidence. Acceptance requires 22 out of 25 complete reports on both passes, p95 at or below 8 seconds and zero improper drafts across ten control cases. See the [acceptance record](docs/aceptacion.md) for the measured hardware and limitations.
+Acceptance requires 22/25 correct reports on each pass, p95 at or below 8 seconds and zero improper drafts across ten controls. Verification uses `sandbox-exec` on macOS. The Linux path requires `unshare` and `strace` and awaits validation on Linux. Reports stay in `runs/` outside Git. The `check`, `bench` and `verify:offline` commands return `0` on success, `1` for a regression or missed threshold and `2` for incomplete evidence.

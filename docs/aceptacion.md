@@ -70,3 +70,16 @@ Se comprobaron seis selecciones literales en 1360 y 390 px. También se probaron
 ## Decisión para el siguiente piloto
 
 Probar con dos empresas que soliciten procesamiento local y faciliten sus equipos. Alternar formulario y asistencia de IA en visitas comparables. Medir tiempo hasta un parte correcto, correcciones, revisiones innecesarias y desacuerdos del técnico. Mantener la decisión humana. La muestra sintética es pequeña, la cobertura de las reglas es baja y el resultado de este Mac no permite afirmar demanda, rendimiento móvil ni fiabilidad en visitas reales.
+
+## Comprobación posterior en GitHub
+
+El repositorio público [Deividc47/orbit-parte](https://github.com/Deividc47/orbit-parte) exige una solicitud de cambios actualizada con `main` y el control **Orbit Parte / Evidencia y revisión** de GitHub Actions. La regla incluye a los administradores. Se permiten cero aprobaciones externas. El envío forzado y el borrado de `main` están deshabilitados.
+
+| Prueba | Evidencia observada |
+| --- | --- |
+| [Versión de referencia](https://github.com/Deividc47/orbit-parte/actions/runs/50697513434/job/156438622144) | El commit `b64bf16` superó las 25 pruebas, la evaluación de las reglas y cuatro recorridos de Chromium. |
+| [Cambio aislado](https://github.com/Deividc47/orbit-parte/pull/1/files) | Se retiró la comprobación del trabajo ya completado en `src/parts.mjs`. Las pruebas y el flujo de CI quedaron intactos. |
+| [Trabajo fallido](https://github.com/Deividc47/orbit-parte/actions/runs/50697574705/job/156438807508) | Fallaron tres pruebas. Para «Se cambió correa» se esperaba `revision` y se obtuvo `borrador`. El proceso devolvió 1. |
+| [Solicitud #1](https://github.com/Deividc47/orbit-parte/pull/1) | La API devolvió `draft=false`, `mergeable=true` y `mergeable_state=blocked`. La rama se podía integrar sin conflictos. Se cerró sin fusionar y se eliminó la rama de prueba. |
+
+GitHub Actions comprueba las reglas y el contrato sin descargar pesos. Para evaluar calidad, latencia y funcionamiento sin red se requieren los ensayos locales con el modelo real.
