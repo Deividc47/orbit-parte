@@ -1,5 +1,17 @@
 # Orbit Parte
 
+## Piloto web 1.0
+
+[Probar en español](https://orbit-parte-dc.vercel.app/?lang=es) · [English demo](https://orbit-parte-dc.vercel.app/?lang=en) · [Usar en el expediente de Orbi Suite](https://orbi-suite-dc.vercel.app/tools/orbit-parte/?lang=es)
+
+Revisa las frases resaltadas para comprobar equipo, incidencia y trabajo pendiente. Prueba el ejemplo con dos equipos para ver cuándo se necesita aclaración. La demo web usa reglas. El motor de IA opcional sigue disponible en local.
+
+Usa datos ficticios. Cada dominio guarda sus propios resultados en el navegador. Para reunir los seis resúmenes y descargar el expediente JSON, abre la herramienta dentro de Orbi Suite.
+
+Compila con Node.js 22.23.4, `npm ci` y `npm run build:web`. Publica únicamente `dist-web/`. Para comprobar las reglas, ejecuta `npm test`. La guía de abajo describe la instalación local completa.
+
+![Piloto web de Orbit Parte](docs/web-1-es.png)
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml) · [English](README.en.md) · [Probar la demo](#probar-la-demo) · [Evaluación](docs/aceptacion.md) · [Vista móvil](docs/img/parte-movil.png)
 
 **Partes de servicio técnico con IA local para equipos de climatización.** Al terminar una visita, el técnico pega sus apuntes en español y verifica el equipo, la incidencia y el trabajo pendiente. Cada campo lo lleva a las palabras exactas que lo respaldan, incluso sin cobertura.
