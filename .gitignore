@@ -6,3 +6,6 @@ private/
 *.log
 *.gguf
 .DS_Store
+
+dist-web/
+.vercel/

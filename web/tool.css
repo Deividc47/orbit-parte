@@ -1,0 +1,5 @@
+.evidence{display:grid;gap:6px;background:#f7f8fe;padding:14px 17px;border-radius:14px}
+.evidence:last-of-type{background:#e9f8f3}
+.evidence strong{font-size:17px}
+.evidence button{border:none;color:var(--accent);padding:4px 0;background:transparent;width:fit-content;font-size:13px;min-height:32px}
+textarea::selection{background:#fff2a1;color:#152040}

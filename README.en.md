@@ -1,5 +1,17 @@
 # Orbit Parte
 
+## Web pilot 1.0
+
+[Try in English](https://orbit-parte-dc.vercel.app/?lang=en) · [Demo en español](https://orbit-parte-dc.vercel.app/?lang=es) · [Open in the Orbi Suite service case](https://orbi-suite-dc.vercel.app/tools/orbit-parte/?lang=en)
+
+Review the source excerpts for the unit, issue and next action. Try the two-unit example to see when a note needs clarification. Web extraction uses rules. The optional AI engine runs locally.
+
+Use fictional data. Each domain keeps its own results in the browser. To combine all six summaries and download the case as JSON, open the tool inside Orbi Suite.
+
+Build with Node.js 22.23.4, `npm ci` and `npm run build:web`. Deploy only `dist-web/`. Run `npm test` to verify the rules. The guide below covers the full local installation.
+
+<img src="docs/web-1-en.png" alt="Orbit Parte web pilot" width="340">
+
 [![GitHub Actions](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Deividc47/orbit-parte/actions/workflows/check.yml) · [Español](README.md) · [Try the demo](#try-the-demo) · [Evaluation in Spanish](docs/aceptacion.md) · [Mobile view](docs/img/parte-movil.png)
 
 **Local AI for HVAC service reports.** At the end of a visit, a technician pastes Spanish field notes and checks the equipment, reported fault and outstanding work. Each field highlights the exact words that support it, even without cell coverage.

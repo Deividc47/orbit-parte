@@ -1,0 +1,1 @@
+export const app=["orbit-parte", "Orbit Parte", "Un parte listo para revisar.", "A service report ready for review.", "Separa la incidencia del trabajo pendiente y comprueba cada dato en la nota original.", "Separate the issue from the work still due and check each detail in the original note.", "M8 4H5v18h14V4h-3M8 2h8v5H8zM8 12l2 2 5-5m-7 9h8", "#6e42bc"]
